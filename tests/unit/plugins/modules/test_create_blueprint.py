@@ -8,6 +8,7 @@ __metaclass = type
 
 from unittest.mock import Mock
 import pytest
+import toml
 
 from .....plugins.modules.create_blueprint import create_blueprint
 from .utils import mock_weldr, get_blueprint_info_mock, mock_module, AnsibleFailJson, AnsibleExitJson
@@ -50,6 +51,28 @@ def test_create_blueprint_first_version():
     read_file = file.read()
     assert 'Blueprint file written to location: /tmp/blueprint_first_version.toml' in str(exit_json_obj)
     assert read_file == 'name = "test_blueprint_first_version"\ndescription = "test_blueprint_first_version"\nversion = "0.0.1"\n\n[customizations]\nuser = "bob"\n'  # noqa yaml[line-length]
+
+
+def test_create_blueprint_package_versions():
+    params = args.copy()
+    params["dest"] = "/tmp/blueprint_package_versions.toml"
+    params["name"] = "test_blueprint_package_versions"
+    params["packages"] = [
+        "openssl==1.1.1k-12",
+        "vim-enhanced",
+        "odd==1.0==build",
+    ]
+    module = mock_module(params)
+    weldr = mock_weldr()
+    with pytest.raises(AnsibleExitJson) as exit_json_obj:
+        create_blueprint(module, weldr=weldr)
+    written = toml.load(params["dest"])
+    assert 'Blueprint file written to location: /tmp/blueprint_package_versions.toml' in str(exit_json_obj)
+    assert written["packages"] == [
+        {"name": "openssl", "version": "1.1.1k-12"},
+        {"name": "vim-enhanced", "version": "*"},
+        {"name": "odd", "version": "1.0==build"},
+    ]
 
 
 def test_create_blueprint_exception():
