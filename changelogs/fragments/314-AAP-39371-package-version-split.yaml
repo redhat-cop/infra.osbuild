@@ -1,0 +1,3 @@
+---
+bugfixes:
+  - create_blueprint - keep the full version glob when a package version itself contains ``==`` (https://github.com/redhat-cop/infra.osbuild/issues/633, https://redhat.atlassian.net/browse/AAP-39371).

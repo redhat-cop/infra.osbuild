@@ -108,7 +108,7 @@ argument_specs:
       builder_compose_pkgs:
         type: "list"
         required: false
-        description: "List of RPMs to include in the image."
+        description: "List of RPMs to include in the image. Append == and a version glob to pin a package, for example openssl==1.1.1k-12. A bare name uses version *."  # yamllint disable-line rule:line-length
         elements: "str"
 
       builder_compose_containers:

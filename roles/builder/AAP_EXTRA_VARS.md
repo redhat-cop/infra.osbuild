@@ -76,7 +76,7 @@ drivers are needed), please set the `builder_custom_repos_persist` value to `tru
 Type: list
 Required: false
 
-List of RPMs to include in the image.
+List of RPMs to include in the image. Append `==` and a version glob to pin a package. A bare name uses version `*`.
 
 Example:
 
@@ -85,6 +85,7 @@ builder_compose_pkgs:
   - "vim-enhanced"
   - "git"
   - "tmux"
+  - "openssl==1.1.1k-12"
 ```
 
 ### builder_compose_customizations

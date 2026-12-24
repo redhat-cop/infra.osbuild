@@ -62,7 +62,8 @@ options:
     packages:
         description:
             - List of package names to add to the blueprint
-            - Each name can be followed by two equal signs and a version glob
+            - Each name can be followed by C(==) and a version glob, such as C(openssl==1.1.1k-12)
+            - A bare name is written with version C(*)
         type: list
         elements: str
         default: []
@@ -176,7 +177,7 @@ def create_blueprint(module, weldr):
         toml_data["packages"]: list = []
         for package in module.params["packages"]:
             if "==" in package:
-                package_name, package_version = package.split("==")
+                package_name, package_version = package.split("==", 1)
                 toml_data["packages"].append(
                     {"name": f"{package_name}", "version": f"{package_version}"}
                 )
